@@ -1,6 +1,8 @@
 
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 #include <iostream>
+#include <exception>
 
 Bureaucrat::Bureaucrat()
 	:	name(""),
@@ -68,4 +70,15 @@ const char* Bureaucrat::GradeTooLowException::what() const throw() {
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& bur) {
 	out << bur.getName() << ", bureaucrat grade " << bur.getGrade() << ".\n";
 	return out;
+}
+
+void Bureaucrat::signForm(Form& form) {
+	try {
+		form.beSigned(*this);
+		std::cout << this->getName() << " signed " << form.getName() << std::endl;
+	}
+	catch (std::exception& error) {
+		std::cout << this->getName() << " couldn't sign "
+		<< form.getName() << " because " << error.what() << std::endl;
+	} 
 }

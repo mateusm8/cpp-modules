@@ -17,14 +17,14 @@ class Form {
 	public:
 		Form();
 		Form(const Form& copy);
-		Form(const std::string name, bool isSigned, const int toSign, const int toExec);
+		Form(const std::string name, const int toSign, const int toExec);
 		Form& operator=(const Form& copy);
 		~Form();
 
 		std::string getName() const;
-		bool getisSigned() const;
-		int gettoSign() const;
-		int gettoExec() const;
+		bool getIsSigned() const;
+		int getToSign() const;
+		int getToExec() const;
 		void beSigned(const Bureaucrat& bur);
 
 		class GradeTooHighException : public std::exception {
